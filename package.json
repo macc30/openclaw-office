@@ -39,5 +39,17 @@
     "react-dom": "^19.0.0",
     "tailwindcss": "^3.4.17",
     "ws": "^8.19.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "flatted": "^3.4.2",
+      "minimatch": "^3.1.4",
+      "brace-expansion": "^1.1.13",
+      "picomatch": "^2.3.2"
+    },
+    "allowedBuiltDependencies": [
+      "better-sqlite3",
+      "sharp"
+    ]
   }
 }
