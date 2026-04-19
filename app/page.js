@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Building2, Users, Shield, DollarSign, Activity, Database } from 'lucide-react'
+import { Building2, Users, Shield, DollarSign, Activity, Database, Network } from 'lucide-react'
 import IsometricOffice from '../components/IsometricOffice'
 import ActivityLog from '../components/ActivityLog'
 import RequestPipeline from '../components/RequestPipeline'
@@ -11,9 +11,11 @@ import TeamDashboard from '../components/TeamDashboard'
 import SecurityDashboard from '../components/SecurityDashboard'
 import DatabaseDashboard from '../components/DatabaseDashboard'
 import CostDashboard from '../components/CostDashboard'
+import HierarchyView from '../components/HierarchyView'
 
 const tabs = [
   { id: 'office', label: 'Main Office', icon: Building2 },
+  { id: 'hierarchy', label: 'Jerarquía', icon: Network },
   { id: 'stats', label: 'Interaction Stats', icon: Activity },
   { id: 'team', label: 'Agent Thoughts', icon: Users },
   { id: 'cost', label: 'Cost Savings', icon: DollarSign },
@@ -155,6 +157,17 @@ export default function Home() {
               {/* Activity Log */}
               <ActivityLog />
             </div>
+          </motion.div>
+        )}
+
+        {activeTab === 'hierarchy' && (
+          <motion.div
+            key="hierarchy"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+          >
+            <HierarchyView />
           </motion.div>
         )}
 

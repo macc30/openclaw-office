@@ -15,6 +15,7 @@ export async function GET() {
     agents: agentsArray,
     agentsMap: config.agents,
     image: config.image,
+    hierarchy: config.hierarchy || null,
   }
 
   return Response.json(publicConfig)
